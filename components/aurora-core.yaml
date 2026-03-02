@@ -1,0 +1,621 @@
+components:
+  aurora-core:
+    tags:
+      - "scene:aurora-borealis-scene"
+      - "feature:demo"
+      - "domain:visuals"
+    objects:
+      -
+        id: "aurora-night-sky"
+        context: canvas
+        type: rectangle
+        position:
+          x: 0
+          y: 0
+        size:
+          width: 960
+          height: 540
+        style:
+          fillGradient:
+            type: linear
+            from:
+              x: 0
+              y: 0
+            to:
+              x: 0
+              y: 1
+            colors:
+              - "#07031A"
+              - "#12072E"
+              - "#0B1038"
+              - "#040718"
+            stops:
+              - 0
+              - 0.36
+              - 0.72
+              - 1
+          fillStyle: "#03142D"
+          strokeStyle: rgba(0,0,0,0)
+          lineWidth: 0
+      -
+        id: "aurora-upper-glow"
+        context: canvas
+        type: circle
+        position:
+          x: 500
+          y: 90
+        size:
+          radius: 620
+        opacity: {{ 0.2 + (Math.sin(@vm.time.seconds * 0.23 + 0.8) * 0.025) }}
+        style:
+          fillGradient:
+            type: radial
+            center:
+              x: 0.5
+              y: 0.25
+            radius: 1
+            colors:
+              - rgba(98,255,244,0.28)
+              - rgba(188,108,255,0.16)
+              - rgba(32,18,88,0.0)
+            stops:
+              - 0
+              - 0.56
+              - 1
+          fillStyle: rgba(158,126,248,0.1)
+          strokeStyle: rgba(0,0,0,0)
+          lineWidth: 0
+      -
+        id: "aurora-neon-crown"
+        context: canvas
+        type: circle
+        position:
+          x: 480
+          y: 124
+        size:
+          radius: 430
+        opacity: {{ 0.12 + (Math.sin(@vm.time.seconds * 0.31 + 0.4) * 0.03) }}
+        style:
+          blendMode: screen
+          fillGradient:
+            type: radial
+            center:
+              x: 0.5
+              y: 0.42
+            radius: 1
+            colors:
+              - rgba(184,255,246,0.3)
+              - rgba(255,162,250,0.2)
+              - rgba(126,84,248,0.08)
+              - rgba(0,0,0,0.0)
+            stops:
+              - 0
+              - 0.34
+              - 0.62
+              - 1
+          fillStyle: rgba(206,166,255,0.12)
+          strokeStyle: rgba(0,0,0,0)
+          lineWidth: 0
+      -
+        id: "aurora-side-wash"
+        context: canvas
+        type: circle
+        position:
+          x: 286
+          y: 142
+        size:
+          radius: 490
+        opacity: {{ 0.14 + (Math.sin(@vm.time.seconds * 0.19 + 1.1) * 0.03) }}
+        style:
+          blendMode: screen
+          fillGradient:
+            type: radial
+            center:
+              x: 0.56
+              y: 0.4
+            radius: 1
+            colors:
+              - rgba(214,244,255,0.28)
+              - rgba(198,142,255,0.18)
+              - rgba(98,96,228,0.12)
+              - rgba(20,34,78,0.0)
+            stops:
+              - 0
+              - 0.36
+              - 0.62
+              - 1
+          fillStyle: rgba(176,144,255,0.1)
+          strokeStyle: rgba(0,0,0,0)
+          lineWidth: 0
+      -
+        id: "aurora-stars-far-{i}"
+        repeat:
+          count: 140
+        context: canvas
+        type: circle
+        position:
+          x: {{ (i * 53 + 21) % 960 }}
+          y: {{ (i * 97 + 43) % 340 }}
+        size:
+          radius: {{ 0.36 + ((i * 0.17) % 0.85) }}
+        opacity: {{ 0.22 + (Math.sin(@vm.time.seconds * 0.5 + i * 0.33) * 0.08) }}
+        style:
+          fillStyle: rgba(226,238,255,0.68)
+          strokeStyle: rgba(0,0,0,0)
+          lineWidth: 0
+      -
+        id: "aurora-stars-near-{i}"
+        repeat:
+          count: 70
+        context: canvas
+        type: circle
+        position:
+          x: {{ (i * 87 + 9) % 960 }}
+          y: {{ (i * 61 + 27) % 320 }}
+        size:
+          radius: {{ 0.65 + ((i * 0.21) % 1.35) }}
+        opacity: {{ 0.34 + (Math.sin(@vm.time.seconds * 0.95 + i * 0.47) * 0.16) }}
+        style:
+          fillStyle: rgba(255,232,255,0.9)
+          strokeStyle: rgba(0,0,0,0)
+          lineWidth: 0
+          shadowColor: rgba(255,156,255,0.46)
+          shadowBlur: 6
+      -
+        id: "aurora-moon-halo"
+        context: canvas
+        type: circle
+        position:
+          x: 786
+          y: 96
+        size:
+          radius: 94
+        opacity: {{ 0.25 + (Math.sin(@vm.time.seconds * 0.42 + 0.5) * 0.04) }}
+        style:
+          blendMode: screen
+          fillGradient:
+            type: radial
+            center:
+              x: 0.5
+              y: 0.5
+            radius: 1
+            colors:
+              - rgba(255,240,255,0.56)
+              - rgba(206,164,255,0.2)
+              - rgba(0,0,0,0.0)
+            stops:
+              - 0
+              - 0.42
+              - 1
+          fillStyle: rgba(236,198,255,0.24)
+          strokeStyle: rgba(0,0,0,0)
+          lineWidth: 0
+      -
+        id: "aurora-moon-disc"
+        context: canvas
+        type: circle
+        position:
+          x: 786
+          y: 96
+        size:
+          radius: 30
+        style:
+          fillGradient:
+            type: radial
+            center:
+              x: 0.42
+              y: 0.38
+            radius: 1
+            colors:
+              - rgba(255,255,255,0.95)
+              - rgba(211,228,252,0.88)
+              - rgba(176,204,248,0.66)
+            stops:
+              - 0
+              - 0.55
+              - 1
+          fillStyle: rgba(230,240,255,0.9)
+          strokeStyle: rgba(190,212,248,0.55)
+          lineWidth: 1.2
+      -
+        id: "aurora-curtain-emerald-{i}"
+        repeat:
+          count: 50
+        context: canvas
+        type: circle
+        position:
+          x: "{{ -40 + i * 19 + Math.sin(@vm.time.seconds * 0.23 + i * 0.17) * 18 }}"
+          y: {{ 138 + Math.sin(i * 0.34 + @vm.time.seconds * 0.72) * 42 + Math.cos(i * 0.12 + @vm.time.seconds * 0.31) * 14 }}
+        size:
+          radius: {{ 68 + Math.sin(i * 0.22 + @vm.time.seconds * 0.6) * 9 }}
+        opacity: {{ 0.22 + (Math.sin(@vm.time.seconds * 0.9 + i * 0.24) * 0.07) }}
+        style:
+          blendMode: screen
+          fillGradient:
+            type: radial
+            center:
+              x: 0.5
+              y: 0.5
+            radius: 1
+            colors:
+              - rgba(196,255,230,0.82)
+              - rgba(76,255,190,0.42)
+              - rgba(14,90,76,0.0)
+            stops:
+              - 0
+              - 0.44
+              - 1
+          fillStyle: rgba(84,255,196,0.3)
+          strokeStyle: rgba(0,0,0,0)
+          lineWidth: 0
+          shadowColor: rgba(84,255,194,0.4)
+          shadowBlur: 18
+      -
+        id: "aurora-curtain-cyan-{i}"
+        repeat:
+          count: 46
+        context: canvas
+        type: circle
+        position:
+          x: "{{ -30 + i * 20 + Math.sin(@vm.time.seconds * 0.19 + i * 0.2) * 22 }}"
+          y: {{ 164 + Math.sin(i * 0.29 + @vm.time.seconds * 0.63 + 1.4) * 38 + Math.cos(i * 0.15 + @vm.time.seconds * 0.36) * 12 }}
+        size:
+          radius: {{ 62 + Math.sin(i * 0.19 + @vm.time.seconds * 0.54) * 10 }}
+        opacity: {{ 0.19 + (Math.sin(@vm.time.seconds * 0.84 + i * 0.28 + 0.7) * 0.06) }}
+        style:
+          blendMode: screen
+          fillGradient:
+            type: radial
+            center:
+              x: 0.5
+              y: 0.5
+            radius: 1
+            colors:
+              - rgba(204,255,255,0.66)
+              - rgba(92,248,255,0.34)
+              - rgba(24,86,150,0.0)
+            stops:
+              - 0
+              - 0.45
+              - 1
+          fillStyle: rgba(102,240,255,0.24)
+          strokeStyle: rgba(0,0,0,0)
+          lineWidth: 0
+          shadowColor: rgba(98,236,255,0.34)
+          shadowBlur: 16
+      -
+        id: "aurora-curtain-violet-{i}"
+        repeat:
+          count: 38
+        context: canvas
+        type: circle
+        position:
+          x: "{{ -20 + i * 23 + Math.sin(@vm.time.seconds * 0.21 + i * 0.26) * 24 }}"
+          y: {{ 186 + Math.sin(i * 0.31 + @vm.time.seconds * 0.58 + 2.4) * 36 + Math.cos(i * 0.11 + @vm.time.seconds * 0.42) * 10 }}
+        size:
+          radius: {{ 54 + Math.sin(i * 0.24 + @vm.time.seconds * 0.67) * 8 }}
+        opacity: {{ 0.14 + (Math.sin(@vm.time.seconds * 0.7 + i * 0.25 + 1.1) * 0.05) }}
+        style:
+          blendMode: screen
+          fillGradient:
+            type: radial
+            center:
+              x: 0.5
+              y: 0.5
+            radius: 1
+            colors:
+              - rgba(255,214,255,0.58)
+              - rgba(216,124,255,0.34)
+              - rgba(92,28,162,0.0)
+            stops:
+              - 0
+              - 0.46
+              - 1
+          fillStyle: rgba(206,128,255,0.2)
+          strokeStyle: rgba(0,0,0,0)
+          lineWidth: 0
+          shadowColor: rgba(214,112,255,0.3)
+          shadowBlur: 14
+      -
+        id: "aurora-curtain-lime-{i}"
+        repeat:
+          count: 34
+        context: canvas
+        type: circle
+        position:
+          x: "{{ -12 + i * 26 + Math.sin(@vm.time.seconds * 0.16 + i * 0.2) * 26 }}"
+          y: {{ 152 + Math.sin(i * 0.35 + @vm.time.seconds * 0.56 + 0.6) * 34 + Math.cos(i * 0.14 + @vm.time.seconds * 0.38) * 8 }}
+        size:
+          radius: {{ 48 + Math.sin(i * 0.2 + @vm.time.seconds * 0.6) * 7 }}
+        opacity: {{ 0.11 + (Math.sin(@vm.time.seconds * 0.76 + i * 0.27) * 0.04) }}
+        style:
+          blendMode: screen
+          fillGradient:
+            type: radial
+            center:
+              x: 0.5
+              y: 0.5
+            radius: 1
+            colors:
+              - rgba(238,255,194,0.48)
+              - rgba(170,255,84,0.28)
+              - rgba(70,118,26,0.0)
+            stops:
+              - 0
+              - 0.44
+              - 1
+          fillStyle: rgba(178,255,112,0.16)
+          strokeStyle: rgba(0,0,0,0)
+          lineWidth: 0
+          shadowColor: rgba(174,255,90,0.26)
+          shadowBlur: 12
+      -
+        id: "aurora-curtain-sheen-{i}"
+        repeat:
+          count: 52
+        context: canvas
+        type: line
+        position:
+          x: "{{ -24 + i * 18 + Math.sin(@vm.time.seconds * 0.18 + i * 0.22) * 16 }}"
+          y: {{ 120 + Math.sin(i * 0.34 + @vm.time.seconds * 0.66) * 26 }}
+        properties:
+          x2: "{{ -16 + i * 18 + Math.sin(@vm.time.seconds * 0.24 + i * 0.29) * 22 }}"
+          y2: {{ 370 + Math.sin(i * 0.31 + @vm.time.seconds * 0.74) * 30 }}
+        opacity: {{ 0.09 + (Math.sin(@vm.time.seconds * 1.05 + i * 0.3) * 0.04) }}
+        style:
+          strokeStyle: rgba(255,238,255,0.34)
+          lineWidth: {{ 0.8 + ((i % 3) * 0.22) }}
+          shadowColor: rgba(255,190,255,0.3)
+          shadowBlur: 8
+      -
+        id: "aurora-ray-{i}"
+        repeat:
+          count: 72
+        context: canvas
+        type: line
+        position:
+          x: "{{ -30 + i * 11 + Math.sin(@vm.time.seconds * 0.21 + i * 0.33) * 14 }}"
+          y: {{ 170 + Math.sin(i * 0.25 + @vm.time.seconds * 0.84) * 34 }}
+        properties:
+          x2: "{{ -10 + i * 11 + Math.sin(@vm.time.seconds * 0.28 + i * 0.31) * 20 }}"
+          y2: {{ 416 + Math.sin(i * 0.3 + @vm.time.seconds * 0.9) * 18 }}
+        opacity: {{ 0.11 + (Math.sin(@vm.time.seconds * 0.92 + i * 0.22) * 0.05) }}
+        style:
+          strokeStyle: rgba(214,255,250,0.34)
+          lineWidth: {{ 1.05 + ((i % 5) * 0.24) }}
+          shadowColor: rgba(106,255,222,0.36)
+          shadowBlur: 8
+      -
+        id: "aurora-edge-ray-{i}"
+        repeat:
+          count: 56
+        context: canvas
+        type: line
+        position:
+          x: "{{ -14 + i * 17 + Math.sin(@vm.time.seconds * 0.2 + i * 0.24) * 20 }}"
+          y: {{ 128 + Math.sin(i * 0.29 + @vm.time.seconds * 0.63) * 22 }}
+        properties:
+          x2: "{{ -8 + i * 17 + Math.sin(@vm.time.seconds * 0.27 + i * 0.31) * 16 }}"
+          y2: {{ 328 + Math.sin(i * 0.22 + @vm.time.seconds * 0.7) * 26 }}
+        opacity: {{ 0.08 + (Math.sin(@vm.time.seconds * 1.2 + i * 0.41) * 0.03) }}
+        style:
+          strokeStyle: rgba(255,178,255,0.24)
+          lineWidth: {{ 0.6 + ((i % 4) * 0.18) }}
+          shadowColor: rgba(248,138,255,0.25)
+          shadowBlur: 7
+      -
+        id: "aurora-neon-spark-{i}"
+        repeat:
+          count: 62
+        context: canvas
+        type: circle
+        position:
+          x: {{ (i * 47 + 33) % 960 }}
+          y: {{ 116 + ((i * 53) % 236) + Math.sin(@vm.time.seconds * 1.18 + i * 0.41) * 10 }}
+        size:
+          radius: {{ 0.9 + ((i * 0.27) % 1.8) }}
+        opacity: {{ 0.18 + (Math.sin(@vm.time.seconds * 1.4 + i * 0.47) * 0.08) }}
+        style:
+          blendMode: screen
+          fillStyle: rgba(255,206,255,0.84)
+          strokeStyle: rgba(0,0,0,0)
+          lineWidth: 0
+          shadowColor: rgba(170,255,246,0.46)
+          shadowBlur: 8
+      -
+        id: "aurora-horizon-haze"
+        context: canvas
+        type: rectangle
+        position:
+          x: 0
+          y: 248
+        size:
+          width: 960
+          height: 292
+        style:
+          fillGradient:
+            type: linear
+            from:
+              x: 0
+              y: 0
+            to:
+              x: 0
+              y: 1
+            colors:
+              - rgba(142,102,220,0.0)
+              - rgba(116,94,214,0.24)
+              - rgba(58,94,182,0.52)
+              - rgba(8,14,36,0.9)
+            stops:
+              - 0
+              - 0.34
+              - 0.7
+              - 1
+          fillStyle: rgba(36,34,90,0.34)
+          strokeStyle: rgba(0,0,0,0)
+          lineWidth: 0
+      -
+        id: "aurora-horizon-mist-{i}"
+        repeat:
+          count: 28
+        context: canvas
+        type: circle
+        position:
+          x: "{{ -20 + i * 38 + Math.sin(@vm.time.seconds * 0.22 + i * 0.19) * 14 }}"
+          y: {{ 304 + Math.sin(i * 0.34 + @vm.time.seconds * 0.48) * 18 }}
+        size:
+          radius: {{ 34 + ((i * 0.71) % 34) }}
+        opacity: {{ 0.09 + (Math.sin(@vm.time.seconds * 0.74 + i * 0.33) * 0.03) }}
+        style:
+          blendMode: screen
+          fillGradient:
+            type: radial
+            center:
+              x: 0.5
+              y: 0.5
+            radius: 1
+            colors:
+              - rgba(226,196,255,0.34)
+              - rgba(142,170,255,0.16)
+              - rgba(20,32,88,0.0)
+            stops:
+              - 0
+              - 0.46
+              - 1
+          fillStyle: rgba(166,182,255,0.1)
+          strokeStyle: rgba(0,0,0,0)
+          lineWidth: 0
+      -
+        id: "aurora-water-reflection-{i}"
+        repeat:
+          count: 34
+        context: canvas
+        type: circle
+        position:
+          x: {{ (i * 31 + 17) % 960 }}
+          y: {{ 384 + Math.sin(i * 0.37 + @vm.time.seconds * 0.95) * 16 }}
+        size:
+          radius: {{ 24 + ((i * 0.53) % 24) }}
+        opacity: {{ 0.12 + (Math.sin(@vm.time.seconds * 1.15 + i * 0.41) * 0.05) }}
+        style:
+          blendMode: screen
+          fillGradient:
+            type: radial
+            center:
+              x: 0.5
+              y: 0.5
+            radius: 1
+            colors:
+              - rgba(244,204,255,0.4)
+              - rgba(128,220,255,0.16)
+              - rgba(30,44,104,0.0)
+            stops:
+              - 0
+              - 0.45
+              - 1
+          fillStyle: rgba(176,214,255,0.12)
+          strokeStyle: rgba(0,0,0,0)
+          lineWidth: 0
+      -
+        id: "aurora-water-glint-{i}"
+        repeat:
+          count: 26
+        context: canvas
+        type: line
+        position:
+          x: {{ (i * 39 + 8) % 940 }}
+          y: {{ 410 + Math.sin(i * 0.42 + @vm.time.seconds * 1.2) * 14 }}
+        properties:
+          x2: {{ ((i * 39 + 8) % 940) + 56 + ((i % 4) * 18) }}
+          y2: {{ 410 + Math.sin(i * 0.42 + @vm.time.seconds * 1.2) * 14 }}
+        opacity: {{ 0.1 + (Math.sin(@vm.time.seconds * 1.4 + i * 0.38) * 0.04) }}
+        style:
+          strokeStyle: rgba(238,208,255,0.3)
+          lineWidth: 1
+      -
+        id: "aurora-water-ripple-{i}"
+        repeat:
+          count: 28
+        context: canvas
+        type: line
+        position:
+          x: {{ (i * 41 + 6) % 940 }}
+          y: {{ 430 + Math.sin(i * 0.27 + @vm.time.seconds * 1.06) * 11 }}
+        properties:
+          x2: {{ ((i * 41 + 6) % 940) + 42 + ((i % 3) * 20) }}
+          y2: {{ 430 + Math.sin(i * 0.27 + @vm.time.seconds * 1.06) * 11 }}
+        opacity: {{ 0.08 + (Math.sin(@vm.time.seconds * 1.35 + i * 0.29) * 0.03) }}
+        style:
+          strokeStyle: rgba(146,234,255,0.24)
+          lineWidth: {{ 0.8 + ((i % 2) * 0.3) }}
+      -
+        id: "aurora-mountain-left"
+        context: canvas
+        type: circle
+        position:
+          x: 188
+          y: 568
+        size:
+          radius: 330
+        style:
+          fillStyle: "#04111D"
+          strokeStyle: rgba(0,0,0,0)
+          lineWidth: 0
+      -
+        id: "aurora-mountain-right"
+        context: canvas
+        type: circle
+        position:
+          x: 748
+          y: 572
+        size:
+          radius: 352
+        style:
+          fillStyle: "#03101A"
+          strokeStyle: rgba(0,0,0,0)
+          lineWidth: 0
+      -
+        id: "aurora-mountain-mid"
+        context: canvas
+        type: circle
+        position:
+          x: 486
+          y: 604
+        size:
+          radius: 302
+        style:
+          fillStyle: "#020B14"
+          strokeStyle: rgba(0,0,0,0)
+          lineWidth: 0
+      -
+        id: "aurora-foreground-ice"
+        context: canvas
+        type: rectangle
+        position:
+          x: 0
+          y: 486
+        size:
+          width: 960
+          height: 54
+        opacity: {{ 0.84 + (Math.sin(@vm.time.seconds * 0.35) * 0.03) }}
+        style:
+          fillGradient:
+            type: linear
+            from:
+              x: 0
+              y: 0
+            to:
+              x: 0
+              y: 1
+            colors:
+              - rgba(60,76,132,0.7)
+              - rgba(34,44,94,0.86)
+              - rgba(10,16,38,0.96)
+            stops:
+              - 0
+              - 0.54
+              - 1
+          fillStyle: rgba(22,30,70,0.88)
+          strokeStyle: rgba(0,0,0,0)
+          lineWidth: 0
+

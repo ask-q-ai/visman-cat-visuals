@@ -1,0 +1,27 @@
+components:
+  scene-ui:
+    tags:
+      - "scene:wireframe-3d"
+      - "feature:demo"
+      - "domain:visuals"
+    objects:
+      -
+        id: "wire-title"
+        context: dom
+        type: div
+        tags:
+          - "entity:label"
+          - "scene:wireframe-3d"
+          - "feature:demo"
+          - "domain:visuals"
+        position:
+          x: 18
+          y: 14
+        properties:
+          text: 3D WIREFRAME DEMO
+        style:
+          color: "#E2E8F0"
+          fontSize: 20
+          fontFamily: monospace
+          fontWeight: bold
+

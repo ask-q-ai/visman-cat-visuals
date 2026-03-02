@@ -1,0 +1,100 @@
+components:
+  scene-world3d:
+    tags:
+      - "scene:wireframe-3d"
+      - "feature:demo"
+      - "domain:visuals"
+    objects:
+      -
+        id: "wire-grid-floor"
+        context: threejs
+        type: box
+        tags:
+          - "entity:environment"
+          - "scene:wireframe-3d"
+          - "feature:demo"
+          - "domain:visuals"
+        position:
+          x: 0
+          y: -2.8
+          z: 0
+        size:
+          width: 22
+          height: 0.2
+          depth: 22
+        material:
+          color: "#2AB3FF"
+          wireframe: true
+          usePbr: false
+      -
+        id: "wire-box"
+        context: threejs
+        type: box
+        tags:
+          - "entity:shape"
+          - "scene:wireframe-3d"
+          - "feature:demo"
+          - "domain:visuals"
+        position:
+          x: -7
+          y: 2.5
+          z: 0
+        rotation:
+          x: {{ @vm.time.seconds * 0.5 }}
+          y: {{ @vm.time.seconds * 0.9 }}
+          z: {{ @vm.time.seconds * 0.3 }}
+        size:
+          width: 4.2
+          height: 4.2
+          depth: 4.2
+        material:
+          color: "#00FFD1"
+          wireframe: true
+          usePbr: false
+      -
+        id: "wire-sphere"
+        context: threejs
+        type: sphere
+        tags:
+          - "entity:shape"
+          - "scene:wireframe-3d"
+          - "feature:demo"
+          - "domain:visuals"
+        position:
+          x: 0
+          y: 3
+          z: 0
+        rotation:
+          x: {{ @vm.time.seconds * 0.4 }}
+          y: {{ @vm.time.seconds * 0.7 }}
+        size:
+          radius: 2.7
+        material:
+          color: "#FF8A00"
+          wireframe: true
+          usePbr: false
+      -
+        id: "wire-tall-box"
+        context: threejs
+        type: box
+        tags:
+          - "entity:shape"
+          - "scene:wireframe-3d"
+          - "feature:demo"
+          - "domain:visuals"
+        position:
+          x: 7
+          y: 3.5
+          z: 0
+        rotation:
+          x: {{ @vm.time.seconds * 0.2 }}
+          y: {{ @vm.time.seconds * 1.1 }}
+        size:
+          width: 2.4
+          height: 6.8
+          depth: 2.4
+        material:
+          color: "#F72585"
+          wireframe: true
+          usePbr: false
+

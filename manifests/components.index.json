@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "category": "visuals",
+  "components": [
+    {
+      "name": "aurora-core",
+      "path": "components/aurora-core.yaml",
+      "tags": [
+        "scene:aurora-borealis-scene",
+        "feature:demo",
+        "domain:visuals"
+      ],
+      "verified": false,
+      "popularity": 0
+    },
+    {
+      "name": "scene-core",
+      "path": "components/scene-core.yaml",
+      "tags": [
+        "scene:cosmic-depth-grid-scene",
+        "feature:demo",
+        "domain:visuals"
+      ],
+      "verified": false,
+      "popularity": 0
+    },
+    {
+      "name": "scene-ui",
+      "path": "components/scene-ui.yaml",
+      "tags": [
+        "scene:wireframe-3d",
+        "feature:demo",
+        "domain:visuals"
+      ],
+      "verified": false,
+      "popularity": 0
+    },
+    {
+      "name": "scene-world3d",
+      "path": "components/scene-world3d.yaml",
+      "tags": [
+        "scene:wireframe-3d",
+        "feature:demo",
+        "domain:visuals"
+      ],
+      "verified": false,
+      "popularity": 0
+    }
+  ]
+}

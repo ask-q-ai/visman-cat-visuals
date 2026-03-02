@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "category": "visuals",
+  "scenes": [
+    {
+      "id": "wireframe-3d",
+      "name": "Wireframe 3D",
+      "description": "ThreeJS wireframe primitives with animated rotation and HUD title.",
+      "category": "visuals",
+      "path": "scenes/wireframe-3d.yaml",
+      "tags": [
+        "threejs",
+        "wireframe",
+        "visual",
+        "demo",
+        "scene:wireframe-3d",
+        "feature:demo",
+        "domain:visuals",
+        "3d"
+      ],
+      "featured": false,
+      "verified": false,
+      "objectCount": 0,
+      "hasPhysics": false,
+      "has3D": true,
+      "components": [
+        {
+          "name": "scene-ui",
+          "path": "components/scene-ui.yaml"
+        },
+        {
+          "name": "scene-world3d",
+          "path": "components/scene-world3d.yaml"
+        }
+      ]
+    },
+    {
+      "id": "cosmic-depth-grid-scene",
+      "name": "Cosmic Depth Grid",
+      "description": "Layered perspective lattice with drifting stars and galaxy knots.",
+      "category": "visuals",
+      "path": "scenes/cosmic-depth-grid-scene.yaml",
+      "tags": [
+        "cosmic",
+        "visual",
+        "grid",
+        "canvas",
+        "scene:cosmic-depth-grid-scene",
+        "feature:demo",
+        "domain:visuals",
+        "depth",
+        "scene"
+      ],
+      "featured": false,
+      "verified": false,
+      "objectCount": 0,
+      "hasPhysics": false,
+      "has3D": false,
+      "components": [
+        {
+          "name": "scene-core",
+          "path": "components/scene-core.yaml"
+        }
+      ]
+    },
+    {
+      "id": "aurora-borealis-scene",
+      "name": "Aurora Borealis Scene",
+      "description": "Layered northern-lights sky with animated curtains, shimmer rays, and arctic reflections.",
+      "category": "visuals",
+      "path": "scenes/aurora-borealis-scene.yaml",
+      "tags": [
+        "aurora",
+        "borealis",
+        "northern-lights",
+        "canvas",
+        "effects",
+        "scene:aurora-borealis-scene",
+        "feature:demo",
+        "domain:visuals",
+        "scene"
+      ],
+      "featured": false,
+      "verified": false,
+      "objectCount": 0,
+      "hasPhysics": false,
+      "has3D": false,
+      "components": [
+        {
+          "name": "aurora-core",
+          "path": "components/aurora-core.yaml"
+        }
+      ]
+    }
+  ]
+}
